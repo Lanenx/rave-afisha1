@@ -1,0 +1,678 @@
+body {
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #000000) !important;
+  background-size: 400% 400% !important;
+  animation: gradientBG 15s ease infinite !important;
+  min-height: 100vh !important;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.App {
+  min-height: 100vh;
+}
+
+/* ЗАНАВЕС */
+.curtain {
+  position: fixed;
+  top: 0;
+  width: 50.5vw;
+  height: 100vh;
+  background: #7a0000;
+  /* Темно-красный бархат */
+  z-index: 9999;
+  transition: transform 1.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+  background-image: repeating-linear-gradient(90deg,
+      transparent,
+      transparent 45px,
+      rgba(0, 0, 0, 0.3) 46px,
+      rgba(0, 0, 0, 0.3) 90px);
+  box-shadow: inset 0 0 100px #000;
+}
+
+.curtain-left {
+  left: 0;
+}
+
+.curtain-right {
+  right: 0;
+}
+
+.curtain-opened .curtain-left {
+  transform: translateX(-100%);
+}
+
+.curtain-opened .curtain-right {
+  transform: translateX(100%);
+}
+
+/* ХЕДЕР */
+/* --- ХЕДЕР И ЛОГОТИП (ИСПРАВЛЕНО) --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background: linear-gradient(to bottom, #1a1a1a, transparent);
+  position: relative;
+  z-index: 10;
+}
+
+/* Общий контейнер ссылки */
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  /* Расстояние между кругом и текстом */
+  text-decoration: none;
+}
+
+/* Круглое окно ТОЛЬКО для картинки */
+.logo-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #ff4d4d;
+  box-shadow: 0 0 15px rgba(255, 77, 77, 0.5);
+  overflow: hidden;
+  /* Обрезает только картинку */
+  position: relative;
+  flex-shrink: 0;
+  /* Чтобы круг не сплющивался */
+}
+
+/* Картинка внутри круга */
+.app-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.3);
+  /* Приближение */
+  transition: transform 0.5s ease;
+}
+
+/* Эффект зума при наведении на всю ссылку */
+.logo-link:hover .app-logo-img {
+  transform: scale(1.5);
+}
+
+/* Текст названия (теперь он снаружи круга и виден) */
+.logo-text {
+  color: #ff4d4d;
+  /* Используем массивный шрифт с засечками для театрального эффекта */
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 900;
+  text-transform: uppercase;
+
+  /* Разряжаем буквы, чтобы добавить премиальности */
+  letter-spacing: 3px;
+
+  /* Добавляем легкий наклон и тень для объема */
+  font-style: italic;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(255, 77, 77, 0.3);
+
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  /* Чтобы нельзя было случайно выделить текст */
+}
+
+/* Эффект при наведении на всю ссылку логотипа */
+.logo-link:hover .logo-text {
+  color: #ffffff;
+  /* Текст становится белым при наведении */
+  text-shadow: 0 0 15px #ff4d4d;
+  /* И начинает светиться красным */
+  transition: 0.4s ease;
+}
+
+.logo-section:hover {
+  transform: scale(1.05);
+  /* Легкое увеличение всего блока при наведении */
+}
+
+/* Сама картинка внутри круглого контейнера */
+.app-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Покрывает весь контейнер */
+
+  /* ВОТ ЗДЕСЬ МЫ ДЕЛАЕМ ПРИБЛИЖЕНИЕ */
+  transform: scale(1.3);
+  /* Увеличиваем картинку на 30%, чтобы она стала "ближе" */
+
+  transform-origin: center;
+  /* Приближаем от центра */
+  transition: transform 0.5s ease;
+}
+
+/* Эффект при наведении именно на картинку */
+.logo-section:hover .app-logo-img {
+  transform: scale(1.5);
+  /* При наведении картинка приближается еще сильнее */
+}
+
+.logo-text {
+  color: #ff4d4d;
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  /* Увеличиваем общее расстояние между всеми ссылками */
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+/* Дополнительный отступ именно для админ-панели, чтобы отделить её от кнопок входа/выхода */
+.admin-link {
+  margin-right: 20px;
+  color: #ff4d4d !important;
+  /* Выделяем красным для акцента */
+}
+
+/* ГЛАВНАЯ */
+.container {
+  padding: 50px 5%;
+  text-align: center;
+}
+
+.main-title {
+  font-size: 48px;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 10px;
+}
+
+.highlight {
+  color: #ff4d4d;
+  text-shadow: 0 0 15px #ff4d4d;
+}
+
+/* КАРТОЧКИ - АФИШИ */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.event-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  /* Красный неоновый контур */
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+}
+
+/* Эффект при наведении */
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+  border-color: #ff4d4d;
+}
+
+.event-card h3 {
+  font-family: 'Inter', sans-serif;
+  /* Или 'Montserrat', если подключен */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* Убираем эмодзи и настраиваем текст инфо */
+.event-info p {
+  font-size: 0.9rem;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-price {
+  color: #ff4d4d !important;
+  font-weight: 900;
+  text-shadow: 0 0 8px rgba(255, 0, 0, 0.4);
+  /* Легкое свечение */
+}
+
+.event-image-container {
+  height: 250px;
+  overflow: hidden;
+  border-bottom: 3px solid #ff4d4d;
+}
+
+.event-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-inner {
+  padding: 20px;
+  text-align: left;
+}
+
+.card-inner h3 {
+  text-transform: uppercase;
+  color: #ff4d4d;
+  margin: 0 0 10px 0;
+}
+
+.event-info {
+  font-size: 14px;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+/* КНОПКА-БИЛЕТ */
+.go-button {
+  width: 100%;
+  background: #ff4d4d;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+  transition: 0.3s;
+}
+
+.go-button:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* КНОПКА ВХОДА */
+.login-btn {
+  background: transparent;
+  border: 1px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.login-btn:hover {
+  background: #ff4d4d;
+  color: #fff;
+}
+
+/* ФОРМЫ */
+.admin-container {
+  max-width: 400px;
+  margin: 100px auto;
+  background: #111;
+  padding: 40px;
+  border-top: 5px solid #ff4d4d;
+}
+
+.event-form input,
+.event-form textarea {
+  width: 100%;
+  background: #222;
+  border: 1px solid #333;
+  color: white;
+  padding: 12px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+}
+
+.add-btn {
+  width: 100%;
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  padding: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* Стилизация красивого календаря */
+.custom-datepicker {
+  width: 100% !important;
+  padding: 12px !important;
+  background: #111 !important;
+  border: 1px solid #333 !important;
+  color: #fff !important;
+  font-family: inherit;
+  outline: none;
+}
+
+.custom-datepicker:focus {
+  border-color: red !important;
+}
+
+/* Окно самого календаря */
+.react-datepicker {
+  background-color: #111 !important;
+  border: 1px solid red !important;
+  font-family: inherit !important;
+}
+
+.react-datepicker__header {
+  background-color: #222 !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker-time__header {
+  color: #fff !important;
+}
+
+.react-datepicker__day {
+  color: #bbb !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: red !important;
+  color: white !important;
+}
+
+.react-datepicker__day--selected {
+  background-color: red !important;
+  color: white !important;
+}
+
+.react-datepicker__time-container {
+  background-color: #111 !important;
+  border-left: 1px solid #333 !important;
+}
+
+.react-datepicker__time-list-item {
+  background-color: #111 !important;
+  color: #fff !important;
+}
+
+.react-datepicker__time-list-item--selected {
+  background-color: red !important;
+}
+
+.react-datepicker__time-list-item:hover {
+  background-color: red !important;
+}
+
+.category-btn {
+  border-color: #333 !important;
+  color: #fff !important;
+}
+
+/* Кнопки категорий (активные и при наведении) */
+.category-btn.active,
+.category-btn:hover {
+  background-color: #FF0000 !important;
+  border-color: #FF0000 !important;
+  color: #fff !important;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+}
+
+.label {
+  color: #666;
+  /* Серый неброский цвет для заголовков инфо */
+  font-size: 0.7rem;
+  margin-right: 5px;
+  font-weight: bold;
+}
+
+/* Уменьшаем высоту поля ввода даты */
+.custom-datepicker {
+  width: 100% !important;
+  height: 26px !important;
+  /* Уменьшенная высота */
+  padding: 0 5px !important;
+  font-size: 11px !important;
+  background: #111 !important;
+  border: 1px solid #FF4D4D !important;
+  color: #fff !important;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  line-height: 24px !important;
+  /* Центровка текста по вертикали */
+}
+
+/* Уменьшаем высоту поля ввода даты */
+/* Увеличиваем блок с датой */
+.custom-datepicker {
+  width: 100% !important;
+  height: 32px !important;
+  /* Было 26px, теперь заметнее */
+  padding: 0 10px !important;
+  font-size: 13px !important;
+  /* Шрифт чуть больше */
+  background: #111 !important;
+  border: 1px solid #FF4D4D !important;
+  color: #fff !important;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  letter-spacing: 1px;
+}
+
+/* Настраиваем контейнер крестика под новую высоту */
+.react-datepicker__close-icon {
+  height: 32px !important;
+}
+
+.react-datepicker__close-icon::after {
+  background-color: transparent !important;
+  color: #FF4D4D !important;
+  font-size: 18px !important;
+  /* Крестик тоже стал больше */
+  content: "×" !important;
+  line-height: 28px !important;
+}
+
+/* --- АДАПТИВ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ --- */
+
+@media (max-width: 768px) {
+
+  /* 1. Контейнер и заголовки */
+  .container {
+    padding: 10px;
+    /* Меньше отступы по бокам */
+  }
+
+  .main-title {
+    font-size: 24px;
+    /* Уменьшаем главный заголовок */
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  /* 2. Навигация и фильтры */
+  .header {
+    flex-direction: column;
+    /* Логотип и вход друг под другом */
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .logo-text {
+    font-size: 14px;
+  }
+
+  /* Блок категорий делаем прокручиваемым, чтобы кнопки не улетали за экран */
+  div[style*="display: flex"][style*="gap: 10px"] {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 10px;
+    width: 100%;
+    justify-content: flex-start !important;
+    /* На мобилках лучше от левого края */
+  }
+
+  /* 3. Сетка карточек */
+  .events-grid {
+    grid-template-columns: 1fr !important;
+    /* Строго одна колонка */
+    gap: 20px;
+  }
+
+  .event-card {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 400px;
+    /* Чтобы на больших телефонах не была слишком широкой */
+  }
+
+  /* 4. Карточка внутри */
+  .card-inner h3 {
+    font-size: 18px;
+  }
+
+  /* Плитки времени для КИНО */
+  div[style*="display: flex"][style*="flex-wrap: wrap"] {
+    gap: 5px !important;
+  }
+
+  /* Делаем плитки сеансов чуть крупнее для удобства нажатия */
+  div[style*="background: rgb(17, 17, 17)"] {
+    padding: 10px !important;
+    flex: 1 1 45%;
+    /* По два сеанса в ряд на мобилке */
+    justify-content: center;
+  }
+
+  /* 5. Кнопки */
+  .go-button {
+    height: 45px;
+    /* Удобный размер под палец */
+    font-size: 14px;
+  }
+
+  /* Скрываем лишние элементы, если они мешают */
+  .custom-datepicker {
+    width: 100% !important;
+  }
+}
+
+/* Дополнительно для совсем маленьких экранов (iPhone SE и т.д.) */
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 20px;
+  }
+
+  div[style*="background: rgb(17, 17, 17)"] {
+    flex: 1 1 100%;
+    /* По одному сеансу в ряд */
+  }
+}
+
+/* Контейнер для поиска, чтобы он занимал больше места */
+.search-box {
+  flex: 2;
+  /* Увеличиваем коэффициент растяжения, чтобы строка была длиннее */
+  max-width: 800px;
+  /* Увеличиваем максимальную ширину */
+  margin: 0 40px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 20px;
+  background: #1a1a1a;
+  /* Чуть светлее основного черного фона (#000 или #111) */
+
+  /* Красная рамка */
+  border: 2px solid #FF4D4D;
+  border-radius: 4px;
+  /* Делаем чуть более строгие углы вместо круглых */
+
+  /* Цвет текста и плейсхолдера */
+  color: #FF4D4D;
+  font-family: 'Inter', sans-serif;
+  /* Или твой основной шрифт */
+  font-weight: bold;
+  text-transform: uppercase;
+  /* Все буквы заглавные для стиля афиши */
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* Настройка цвета подсказки (placeholder) */
+.search-input::placeholder {
+  color: rgba(255, 77, 77, 0.6);
+  /* Красный, но полупрозрачный */
+}
+
+/* Эффект при наведении или фокусе */
+.search-input:focus {
+  background: #222;
+  /* Еще чуть светлее при печати */
+  box-shadow: 0 0 10px rgba(255, 77, 77, 0.3);
+  /* Легкое свечение */
+}
+
+/* Адаптив для мобилок */
+@media (max-width: 768px) {
+  .search-box {
+    margin: 10px 0;
+    order: 3;
+    width: 100%;
+  }
+
+  .search-input {
+    font-size: 16px;
+    /* Чтобы не зумило на iPhone */
+  }
+}
+
+/* Скрываем скроллбар для всех блоков описания */
+.description-scroll {
+  -ms-overflow-style: none;
+  /* Скрытие для Internet Explorer и Edge */
+  scrollbar-width: none;
+  /* Скрытие для Firefox */
+}
+
+.description-scroll::-webkit-scrollbar {
+  display: none;
+  /* Скрытие для Chrome, Safari и Opera */
+}

@@ -1,0 +1,44 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("USER")
+  createdAt DateTime @default(now())
+  tickets   Ticket[] // Связь: у пользователя может быть много билетов
+  @@map("users")
+}
+
+model Event {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  date        DateTime
+  price       String
+  location    String
+  category    String
+  imageUrl    String?
+  tickets     Ticket[] // Связь: на событие может быть много билетов
+  @@map("events")
+}
+
+
+model Ticket {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  eventId      Int
+  purchaseDate DateTime @default(now())
+  
+  user         User     @relation(fields: [userId], references: [id])
+  event        Event    @relation(fields: [eventId], references: [id])
+  @@map("tickets")
+}

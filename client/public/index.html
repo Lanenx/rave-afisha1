@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Web site created using create-react-app" />
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  <title>Rave App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @keyframes gradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    body {
+      margin: 0;
+      /* Темный рейв-градиент: черный -> глубокий фиолетовый -> темно-синий */
+      background: linear-gradient(-45deg, #000000, #1a0b2e, #0b1a2e, #000000) !important;
+      background-size: 400% 400% !important;
+      animation: gradient 12s ease infinite !important;
+      background-attachment: fixed !important;
+      /* Чтобы фон не уезжал при скролле */
+    }
+
+    /* Делаем все обертки прозрачными, чтобы видеть анимацию */
+    #root {
+      background: transparent !important;
+    }
+
+    /* Если у тебя в React есть дивы с фоном, это их "проявит" */
+    .min-h-screen {
+      background-color: transparent !important;
+    }
+    #root > div {
+  background-color: transparent !important;
+}
+
+.App {
+  background-color: transparent !important;
+}
+
+footer {
+  background-color: rgba(10, 10, 10, 0.8) !important; /* Делаем футер чуть прозрачным */
+}
+  </style>
+</head>
+
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+</body>
+
+</html>
